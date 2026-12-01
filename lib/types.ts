@@ -4,13 +4,16 @@ export type EstadoRecepcion = "Operativo" | "Dañado" | "Para revisión";
 export type DestinoEquipo = "Stock disponible" | "Laboratorio/Reparación" | "Baja definitiva";
 
 export const TIPOS_INCUMPLIMIENTO = [
-  "Errores al descontar materiales en iClass",
-  "Falta de optimización de materiales",
-  "Tareas sin finalizar",
+  "Falta de comunicación",
+  "Omisión de responsabilidad",
+  "Error operativo",
+  "Falta de previsión",
   "Incumplimiento de procedimientos",
-  "Falta de uniforme",
-  "Falta de candado de seguridad en escaleras",
-  "Portones abiertos",
+  "Falta de seguimiento",
+  "Negligencia",
+  "Error administrativo",
+  "Falta de iniciativa",
+  "Error operativo reiterado",
 ] as const;
 
 export type TipoIncumplimiento = (typeof TIPOS_INCUMPLIMIENTO)[number];

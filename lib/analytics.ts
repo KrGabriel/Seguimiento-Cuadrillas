@@ -195,11 +195,9 @@ export function comparativoCuadrillas(
     const instalaciones = r.reduce((acc, x) => acc + x.instalaciones_realizadas, 0);
     const reparaciones = r.reduce((acc, x) => acc + x.reparaciones_realizadas, 0);
     const seguridad = i.filter((x) =>
-      [
-        "Falta de uniforme",
-        "Falta de candado de seguridad en escaleras",
-        "Portones abiertos",
-      ].includes(x.tipo_incumplimiento),
+      ["Negligencia", "Omisión de responsabilidad", "Falta de previsión"].includes(
+        x.tipo_incumplimiento,
+      ),
     ).length;
     const reincidenciaFallas = calcularReincidencia(i);
 

@@ -29,13 +29,16 @@ exception when duplicate_object then null; end $$;
 
 do $$ begin
   create type tipo_incumplimiento as enum (
-    'Errores al descontar materiales en iClass',
-    'Falta de optimización de materiales',
-    'Tareas sin finalizar',
+    'Falta de comunicación',
+    'Omisión de responsabilidad',
+    'Error operativo',
+    'Falta de previsión',
     'Incumplimiento de procedimientos',
-    'Falta de uniforme',
-    'Falta de candado de seguridad en escaleras',
-    'Portones abiertos'
+    'Falta de seguimiento',
+    'Negligencia',
+    'Error administrativo',
+    'Falta de iniciativa',
+    'Error operativo reiterado'
   );
 exception when duplicate_object then null; end $$;
 

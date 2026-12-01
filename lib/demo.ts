@@ -160,9 +160,9 @@ for (const dia of dias) {
     tipo_incumplimiento: tipo,
     gravedad: elegir(gravedades),
     descripcion:
-      tipo === "Portones abiertos"
-        ? "Se encontró el portón del depósito sin asegurar al cierre del turno."
-        : tipo === "Tareas sin finalizar"
+      tipo === "Error operativo"
+        ? "Se detectó un error operativo durante la ejecución del trabajo."
+        : tipo === "Falta de seguimiento"
           ? "Orden de trabajo quedó abierta sin justificación registrada."
           : "Occurrencia registrada durante la supervisión en campo.",
   });
@@ -191,7 +191,7 @@ for (let offset = 84; offset >= 0; offset--) {
       materiales_utilizados: entre(12, 40),
       materiales_recuperados: entre(6, 24),
       observaciones_seguridad:
-        rand() < 0.18 ? "Se reforzó el uso de candado de seguridad en escaleras." : null,
+        rand() < 0.18 ? "Se reforzaron las medidas de seguridad en la vía pública." : null,
       estado_vehiculo_check: cuadrilla.estado_vehiculo as EstadoVehiculo,
     });
   }

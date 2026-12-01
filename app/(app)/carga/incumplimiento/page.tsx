@@ -11,7 +11,7 @@ export default async function IncumplimientoPage() {
     <>
       <PageHeader
         title="Registro de incumplimientos"
-        description="Carga rápida de faltas según el listado oficial: iClass, optimización de materiales, uniforme, seguridad en escaleras y portones."
+        description="Carga rápida de faltas según el listado oficial de motivos de incumplimiento."
       />
       <IncumplimientoForm tecnicos={tecnicos} cuadrillas={cuadrillas} />
     </>

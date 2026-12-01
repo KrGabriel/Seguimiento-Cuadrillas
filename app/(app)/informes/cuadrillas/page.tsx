@@ -412,7 +412,7 @@ export default async function InformeCuadrillasPage({
           <p><span className="font-medium text-foreground">Materiales:</span> utilizados vs. recuperados y desperdicio.</p>
           <p><span className="font-medium text-foreground">Reincidencia:</span> eventos repetidos del mismo tipo por un técnico (más allá del primero).</p>
           <p><span className="font-medium text-foreground">Vehículo:</span> estado operativo reportado por la cuadrilla.</p>
-          <p><span className="font-medium text-foreground">Seguridad:</span> eventos de uniforme, escaleras y portones.</p>
+          <p><span className="font-medium text-foreground">Seguridad:</span> eventos de negligencia, omisión de responsabilidad y falta de previsión.</p>
         </CardContent>
       </Card>
     </>

@@ -82,7 +82,7 @@ describe("incumplimientoSchema", () => {
     fecha: fechaHoy(),
     tecnico_id: "tec-1",
     cuadrilla_id: "cua-1",
-    tipo_incumplimiento: "Tareas sin finalizar",
+    tipo_incumplimiento: "Falta de seguimiento",
     gravedad: "Leve",
     descripcion: "Llegó tarde",
     evidencia_url: "",

@@ -160,14 +160,17 @@ with base as (
     r.tecnico_id,
     r.cuadrilla_id,
     (array[
-      'Errores al descontar materiales en iClass',
-      'Falta de optimización de materiales',
-      'Tareas sin finalizar',
+      'Falta de comunicación',
+      'Omisión de responsabilidad',
+      'Error operativo',
+      'Falta de previsión',
       'Incumplimiento de procedimientos',
-      'Falta de uniforme',
-      'Falta de candado de seguridad en escaleras',
-      'Portones abiertos'
-    ]::tipo_incumplimiento[])[1 + floor(random() * 7)::int] as tipo,
+      'Falta de seguimiento',
+      'Negligencia',
+      'Error administrativo',
+      'Falta de iniciativa',
+      'Error operativo reiterado'
+    ]::tipo_incumplimiento[])[1 + floor(random() * 10)::int] as tipo,
     (array['Leve', 'Leve', 'Moderada', 'Grave']::gravedad_incumplimiento[])[1 + floor(random() * 4)::int] as gravedad
   from public.registros_diarios_tecnicos r
   join public.tecnicos t on t.id = r.tecnico_id
@@ -182,12 +185,16 @@ select
   tipo,
   gravedad,
   case tipo
-    when 'Portones abiertos' then 'Se encontró el portón del depósito sin asegurar al cierre del turno.'
-    when 'Tareas sin finalizar' then 'Orden de trabajo quedó abierta sin justificación registrada.'
-    when 'Falta de uniforme' then 'El técnico no portaba el uniforme completo durante la visita.'
-    when 'Falta de candado de seguridad en escaleras' then 'Escalera en uso sin candado de seguridad.'
-    when 'Errores al descontar materiales en iClass' then 'Diferencia detectada al descontar materiales en iClass.'
-    when 'Falta de optimización de materiales' then 'Se usaron más materiales de los previstos para la orden.'
+    when 'Falta de comunicación' then 'No se informó a tiempo una novedad relevante del servicio.'
+    when 'Omisión de responsabilidad' then 'No se asumió la responsabilidad asignada durante el turno.'
+    when 'Error operativo' then 'Se detectó un error en la ejecución del trabajo.'
+    when 'Falta de previsión' then 'No se previó el material necesario para completar la orden.'
+    when 'Incumplimiento de procedimientos' then 'No se respetó el procedimiento establecido.'
+    when 'Falta de seguimiento' then 'Orden de trabajo quedó abierta sin justificación registrada.'
+    when 'Negligencia' then 'Se observó falta de cuidado en el desarrollo de la tarea.'
+    when 'Error administrativo' then 'Se detectó un error en el registro administrativo.'
+    when 'Falta de iniciativa' then 'No se tomaron acciones para resolver una situación simple.'
+    when 'Error operativo reiterado' then 'Se repitió un error operativo ya observado con anterioridad.'
     else 'Incumplimiento de procedimiento registrado durante la supervisión de prueba.'
   end
 from base;
@@ -224,7 +231,7 @@ select
   6 + floor(random() * 19)::int,
   case
     when random() < 0.85 then null
-    else 'Observación de prueba: se reforzó el uso de candado de seguridad en escaleras.'
+    else 'Observación de prueba: se reforzaron las medidas de seguridad en la vía pública.'
   end,
   case
     when random() < 0.9 then estado_vehiculo
